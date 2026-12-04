@@ -1,38 +1,38 @@
-from datetime import date
-from os import name
-from sys import maxsize
 from django.db import models
+
 
 class Cliente(models.Model):
     """Dados do cliente do banco"""
     titular = models.CharField(max_length=200)
     cpf = models.CharField(max_length=11)
 
-   
     def __str__(self):
-        """Devolver uma representaçao do string do modelo"""
-        return f"{self.titular},, {self.cpf}"
+        return f"{self.titular} ({self.cpf})"
+
     class Meta:
         ordering = ["titular"]
 
+
 class Conta(models.Model):
-    """Dados da conta do cliente"""
-    TIPO_CONTA = {
-        'CC': 'Conta Corrente',
-        'CP': 'Conta Poupança',
-    }
-    cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
+    """Conta bancária: recurso principal da API (/api/contas/)"""
+
+    TIPO_CHOICES = [
+        ('corrente', 'Conta Corrente'),
+        ('poupanca', 'Conta Poupança'),
+    ]
+
+    titular = models.CharField(max_length=100)
+    cpf = models.CharField(max_length=11)
     numero_conta = models.CharField(max_length=7, unique=True)
-    agencia = models.CharField(max_length=4)
     saldo = models.DecimalField(max_digits=10, decimal_places=2, default=0)
-    tipo = models.CharField(max_length=2, choices=TIPO_CONTA)
-    ativo = models.BooleanField(default=True) # type: ignore
+    tipo = models.CharField(max_length=8, choices=TIPO_CHOICES)
+    ativa = models.BooleanField(default=True)
     criada_em = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        """Devolver uma representaçao do string do modelo"""
-        return f"{self.cliente}, {self.numero_conta}, {self.agencia}, {self.saldo}, {self.tipo}, {self.ativo}, {self.criada_em}"
+        return f"{self.titular} ({self.numero_conta})"
 
     class Meta:
-        ordering = ["id"]
-    
+        ordering = ["-criada_em"]
+        verbose_name = "Conta"
+        verbose_name_plural = "Contas"
