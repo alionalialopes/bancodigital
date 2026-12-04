@@ -4,19 +4,30 @@ from rest_framework import serializers
 
 from .models import Cliente, Conta
 
-
-class ContaSerializers(serializers.ModelSerializer):
+class ClienteSerializers(serializers.ModelSerializer):
     class Meta:
-        model = Conta
-        fields = ["id", "titular", "cpf", "numero_conta", "saldo", "tipo", "ativa", "criada_em"]
-        read_only_fields = ["id", "criada_em"]
-        # Tira o validador automático de "unique" do model para usar a nossa mensagem
-        extra_kwargs = {"numero_conta": {"validators": []}}
+        model = Cliente
+        fields = ["id", "titular", "cpf"]
+        read_only_fields = ["id"]
 
     def validate_cpf(self, value):
         if not value.isdigit() or len(value) != 11:
             raise serializers.ValidationError("O CPF deve conter exatamente 11 dígitos numéricos.")
         return value
+
+class ContaSerializers(serializers.ModelSerializer):
+    cliente = ClienteSerializers()
+    class Meta:
+        model = Conta
+        fields = ["id", "cliente", "numero_conta", "saldo", "tipo", "ativa", "criada_em"]
+        read_only_fields = ["id", "criada_em"]
+        # Tira o validador automático de "unique" do model para usar a nossa mensagem
+        extra_kwargs = {"numero_conta": {"validators": []}}
+
+    def create(self, validated_data):
+        dados_cliente = validated_data.pop("cliente")
+        cliente = Cliente.objects.create(**dados_cliente)
+        return Conta.objects.create(cliente=cliente, **validated_data)
 
     def validate_saldo(self, value):
         if value < 0:
@@ -41,16 +52,4 @@ class OperacaoSerializer(serializers.Serializer):
     def validate_valor(self, value):
         if value <= Decimal("0"):
             raise serializers.ValidationError("O valor deve ser maior que 0.")
-        return value
-
-
-class ClienteSerializers(serializers.ModelSerializer):
-    class Meta:
-        model = Cliente
-        fields = ["id", "titular", "cpf"]
-        read_only_fields = ["id"]
-
-    def validate_cpf(self, value):
-        if not value.isdigit() or len(value) != 11:
-            raise serializers.ValidationError("O CPF deve conter exatamente 11 dígitos numéricos.")
         return value
