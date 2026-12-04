@@ -19,9 +19,9 @@ class Conta(models.Model):
         'CP': 'Conta Poupança',
     }
     cliente = models.ForeignKey(Cliente, on_delete=models.CASCADE)
-    numero_conta = models.CharField(max_length=7)
+    numero_conta = models.CharField(max_length=7, unique=True)
     agencia = models.CharField(max_length=4)
-    saldo = models.DecimalField(max_digits=10, decimal_places=2)
+    saldo = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     tipo = models.CharField(max_length=10, choices=TIPO_CONTA)
     ativo = models.BooleanField(default=True) # type: ignore
     criada_em = models.DateTimeField(auto_now_add=True)
