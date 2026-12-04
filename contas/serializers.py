@@ -1,4 +1,5 @@
 from decimal import Decimal
+from pydoc import cli
 
 from rest_framework import serializers
 
@@ -28,6 +29,29 @@ class ContaSerializers(serializers.ModelSerializer):
         dados_cliente = validated_data.pop("cliente")
         cliente = Cliente.objects.create(**dados_cliente)
         return Conta.objects.create(cliente=cliente, **validated_data)
+
+    def update(self, instance, validated_data):
+        dados_cliente = validated_data.pop("cliente", None)
+
+        # Atualiza os dados do cliente ligado a esta conta
+        if dados_cliente:
+            cliente = instance.cliente
+
+            cliente.titular=dados_cliente.get("titular", cliente.titular)
+            cliente.cpf=dados_cliente.get("cpf", cliente.cpf)
+
+            cliente.save()
+
+        # Atualiza os campos da própria conta
+        contas = instance
+
+        contas.numero_conta=validated_data.get("numero_conta", contas.numero_conta)
+        contas.saldo=validated_data.get("saldo", contas.saldo)
+        contas.tipo=validated_data.get("tipo", contas.tipo)
+        contas.ativa=validated_data.get("ativa", contas.ativa)
+
+        instance.save()
+        return instance
 
     def validate_saldo(self, value):
         if value < 0:
