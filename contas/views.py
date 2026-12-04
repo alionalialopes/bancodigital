@@ -1,3 +1,6 @@
+from decimal import Decimal
+from django.db.models import Count, Sum
+
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import filters, status, viewsets
@@ -91,6 +94,25 @@ class ContaViewSet(viewsets.ModelViewSet):
         
         return Response({"mensagem": "Saque realizado com sucesso.", "conta": ContaSerializers(conta).data}, status=status.HTTP_200_OK,)
 
+# ---------------------------------------------------------------
+# CONTAS: rota auxiliar escrita com @api_view
+# ---------------------------------------------------------------
+
+@api_view(["GET"])
+def resumo_contas(request):
+    """GET /api/contas/resumo/  (outros verbos devolvem 405 automaticamente)"""
+    totais = Conta.objects.aggregate(total_contas=Count("id"), saldo_total=Sum("saldo"))
+    # Sum devolve None quando não há contas; quantize deixa com 2 casas decimais
+    saldo_total = Decimal(totais["saldo_total"] or 0).quantize(Decimal("0.01"))
+
+    return Response({
+        "total_contas": totais["total_contas"],
+        "contas_ativas": Conta.objects.filter(ativa=True).count(),
+        "contas_inativas": Conta.objects.filter(ativa=False).count(),
+        "contas_corrente": Conta.objects.filter(tipo="corrente").count(),
+        "contas_poupanca": Conta.objects.filter(tipo="poupanca").count(),
+        "saldo_total": saldo_total,
+    })
 
 # ---------------------------------------------------------------
 # CLIENTES (feito pela Alionália, com @api_view)
