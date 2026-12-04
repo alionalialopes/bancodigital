@@ -26,22 +26,10 @@ class Conta(models.Model):
     saldo = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     tipo = models.CharField(max_length=8, choices=TIPO_CHOICES)
     ativa = models.BooleanField(default=True)
-    criada_em = models.DateTimeField(auto_now_add=True)
-
-    # @property
-    # def cliente_titular(self):
-    #     if self.cliente:
-    #         return self.cliente.titular
-    #     return None
-
-    # @property
-    # def cliente_cpf(self):
-    #     if self.cliente:
-    #         return self.cliente.cpf
-    #     return None    
+    criada_em = models.DateTimeField(auto_now_add=True) 
 
     def __str__(self):
-        return f"{self.numero_conta} ({self.numero_conta})"
+        return f"{self.cliente.titular} ({self.numero_conta})"
 
     class Meta:
         ordering = ["-criada_em"]
