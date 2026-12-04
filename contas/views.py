@@ -1,12 +1,12 @@
 from django.http import Http404
 from django.shortcuts import get_object_or_404
 from rest_framework import filters, status, viewsets
-from rest_framework.decorators import api_view
+from rest_framework.decorators import action, api_view
 from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.response import Response
 
 from .models import Cliente, Conta
-from .serializers import ClienteSerializers, ContaSerializers
+from .serializers import ClienteSerializers, ContaSerializers, OperacaoSerializer
 
 
 # ---------------------------------------------------------------
@@ -58,6 +58,38 @@ class ContaViewSet(viewsets.ModelViewSet):
             return super().get_object()
         except Http404:
             raise NotFound("Conta não encontrada.")
+
+    def validar_operacao(self, request, conta):
+        """Valida o valor enviado e se a conta está ativa. Devolve o valor."""
+        serializer = OperacaoSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True) # valor inválido -> 400
+        if not conta.ativa:
+            raise ValidationError({"detail": "Conta inativa não pode receber operações."})
+        return serializer.validated_data["valor"]
+
+    @action(detail=True, methods=["post"])
+    def depositar(self, request, pk=None):
+        conta = self.get_object()  # id inexistente -> 404
+        valor = self.validar_operacao(request, conta)
+
+        conta.saldo += valor
+        conta.save(update_fields=["saldo"])
+        
+        return Response({"mensagem": "Depósito realizado com sucesso.", "conta": ContaSerializers(conta).data}, status=status.HTTP_200_OK,)
+
+    @action(detail=True, methods=["post"])
+    def sacar(self, request, pk=None):
+        conta = self.get_object()
+        valor = self.validar_operacao(request, conta)
+
+        # Regra de negócio: saque maior que o saldo -> 400
+        if valor > conta.saldo:
+            return Response({"detail": f"Saldo insuficiente. Saldo atual: R$ {conta.saldo}."}, status=status.HTTP_400_BAD_REQUEST,)
+
+        conta.saldo -= valor
+        conta.save(update_fields=["saldo"])
+        
+        return Response({"mensagem": "Saque realizado com sucesso.", "conta": ContaSerializers(conta).data}, status=status.HTTP_200_OK,)
 
 
 # ---------------------------------------------------------------
