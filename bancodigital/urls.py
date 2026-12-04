@@ -16,11 +16,9 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from banco import urls as banco_urls
 
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/', include('contas.urls')),
-    path('api/contas', include(banco_urls)),
 ]
