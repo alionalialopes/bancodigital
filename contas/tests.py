@@ -12,3 +12,6 @@ class ContaAPITestCase(TestCase):
     def test_detalhar_conta_inexistente_retorna_404(self):
         response = self.client.get('/api/contas/9999/')
         self.assertEqual(response.status_code, status.HTTP_404_NOT_FOUND)
+    def test_criar_conta_dados_invalidos_retorna_400(self):
+        response = self.client.post('/api/contas/', {})
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
