@@ -1,3 +1,13 @@
-from django.urls import path
+from django.urls import include, path
+from rest_framework.routers import DefaultRouter
 
-urlpatterns = []
+from . import views
+
+router = DefaultRouter()
+router.register("contas", views.ContaViewSet, basename="conta")
+
+urlpatterns = [
+    path("clientes/", views.cliente_lista),
+    path("clientes/<int:pk>/", views.cliente_detalhe),
+    path("", include(router.urls)),
+]
