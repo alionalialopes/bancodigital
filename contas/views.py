@@ -29,7 +29,7 @@ class ContaViewSet(viewsets.ModelViewSet):
     # Extras: ?search=  e  ?ordering=
     filter_backends = [filters.SearchFilter, filters.OrderingFilter]
     search_fields = ["cliente__titular", "cliente__cpf", "numero_conta"]
-    ordering_fields = ["titular", "saldo", "criada_em"]
+    ordering_fields = ["cliente__titular", "saldo", "criada_em"]
 
     def get_queryset(self):
         queryset = Conta.objects.all()
