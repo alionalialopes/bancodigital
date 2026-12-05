@@ -21,7 +21,7 @@ Pré-requisito: Python 3.12+ instalado.
 
 ```bash
 # 1. Clonar o repositório e entrar na pasta
-git clone <url-do-repositorio>
+git clone https://github.com/alionalialopes/bancodigital.git
 cd bancodigital
 
 # 2. Criar e ativar o ambiente virtual
@@ -29,7 +29,7 @@ python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 
 # 3. Instalar as dependências
-pip install django djangorestframework
+pip install django -r requirements.txt
 
 # 4. Criar o banco de dados (SQLite)
 python manage.py migrate
@@ -59,7 +59,7 @@ Base: `http://localhost:8000/api`
 | POST | `/contas/{id}/sacar/` | Saca um valor (não pode passar do saldo) | 200, 400, 404 |
 | GET | `/contas/resumo/` | Totais de contas e saldo do banco | 200 |
 
-Filtros da listagem: `?tipo=corrente|poupanca`, `?ativa=true|false`, `?search=` (titular, CPF ou número da conta) e `?ordering=saldo|criada_em` (use `-` para ordem decrescente).
+Filtros da listagem: `?tipo=corrente|poupanca`, `?ativa=true|false`, `?search=` (titular, CPF ou número da conta) e `?ordering=saldo|criada_em|cliente__titular` (use `-` para ordem decrescente).
 
 ### Clientes
 
@@ -204,8 +204,12 @@ Resposta `200 OK`:
   "contas_inativas": 0,
   "contas_corrente": 0,
   "contas_poupanca": 1,
-  "saldo_total": 150.0
+  "saldo_total": "150.00"
 }
+```
+Outros verbos nessa rota retornam `405 Method Not Allowed` (ex.: `POST /api/contas/resumo/`):
+```json
+{ "detail": "Método \"POST\" não é permitido." }
 ```
 
 ### POST `/api/clientes/`
@@ -277,3 +281,13 @@ Prints dos testes (Postman):
 **DELETE `/api/clientes/{id}/`** (remover cliente)
 
 ![Remover cliente](telas/remover_cliente.png)
+
+
+## Testes automatizados
+
+O arquivo `contas/tests.py` tem 25 testes cobrindo os 6 verbos do CRUD, os erros 400, 404 e 405,
+as validações, os filtros, a busca, a ordenação, as ações `depositar` e `sacar` e a rota `resumo`.
+
+```bash
+python manage.py test
+```
