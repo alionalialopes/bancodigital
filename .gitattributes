@@ -1,0 +1,2 @@
+# Scripts do Docker precisam de fim de linha Unix (LF), mesmo no Windows
+*.sh text eol=lf
