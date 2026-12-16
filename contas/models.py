@@ -1,13 +1,17 @@
+from enum import unique
 from django.db import models
+from django.forms import EmailField
 
 
 class Cliente(models.Model):
     """Dados do cliente do banco"""
-    titular = models.CharField(max_length=200)
-    cpf = models.CharField(max_length=11)
+    titular = models.CharField(max_length=120)
+    cpf = models.CharField(max_length=11, unique=True)
+    email = models.EmailField(max_length=254, unique=True)
+    telefone = models.CharField(max_length=15)
 
     def __str__(self):
-        return f"{self.titular} ({self.cpf})"
+        return f"{self.titular} ({self.cpf}) {self.email}"
 
     class Meta:
         ordering = ["titular"]
