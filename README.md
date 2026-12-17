@@ -291,3 +291,8 @@ as validações, os filtros, a busca, a ordenação, as ações `depositar` e `s
 ```bash
 python manage.py test
 ```
+
+**Conexão feita com DBeaver** 
+![Dbeaver](telas/conexao_%20DBeaver.png)
+
+
