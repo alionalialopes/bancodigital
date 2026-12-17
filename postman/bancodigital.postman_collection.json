@@ -1,25 +1,149 @@
 {
   "info": {
-    "name": "Banco Digital API - Grupo 42",
+    "name": "Banco Digital API - Grupo 42 (Entrega 2)",
+    "description": "Rode com o banco vazio, na ordem (Run collection). O número entre parênteses é o status esperado.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
-  "variable": [
-    {
-      "key": "base_url",
-      "value": "http://127.0.0.1:8000"
-    },
-    {
-      "key": "id",
-      "value": "1"
-    },
-    {
-      "key": "cliente_id",
-      "value": "1"
-    }
-  ],
   "item": [
     {
-      "name": "1. Contas - CRUD",
+      "name": "1. Clientes",
+      "item": [
+        {
+          "name": "Criar cliente (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Maria Silva\",\n  \"cpf\": \"12345678901\",\n  \"data_nascimento\": \"1990-05-10\",\n  \"email\": \"maria@exemplo.com\",\n  \"telefone\": \"11912345678\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar segundo cliente (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"João Souza\",\n  \"cpf\": \"98765432100\",\n  \"data_nascimento\": \"1985-11-02\",\n  \"email\": \"joao@exemplo.com\",\n  \"telefone\": \"21987654321\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Listar clientes (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detalhar cliente (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/1/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Alterar cliente - PATCH (200)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/2/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"telefone\": \"21900001111\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "CPF repetido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Outra Pessoa\",\n  \"cpf\": \"12345678901\",\n  \"data_nascimento\": \"2000-01-01\",\n  \"email\": \"outra@exemplo.com\",\n  \"telefone\": \"11911112222\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Contas - CRUD com chave estrangeira",
       "item": [
         {
           "name": "Criar conta (201)",
@@ -32,19 +156,37 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cliente\": {\n    \"titular\": \"Maria Silva\",\n    \"cpf\": \"12345678901\"\n  },\n  \"numero_conta\": \"1234567\",\n  \"saldo\": \"100.00\",\n  \"tipo\": \"corrente\"\n}",
+              "raw": "{\n  \"cliente\": 1,\n  \"numero_conta\": \"0000001\",\n  \"saldo\": \"100.00\",\n  \"tipo\": \"corrente\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Criar conta poupanca (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": 2,\n  \"numero_conta\": \"0000002\",\n  \"saldo\": \"0.00\",\n  \"tipo\": \"poupanca\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -57,37 +199,32 @@
           "name": "Listar contas (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/"
+            },
+            "description": ""
           }
         },
         {
           "name": "Detalhar conta (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                ""
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/1/"
+            },
+            "description": ""
           }
         },
         {
@@ -101,20 +238,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/1/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cliente\": {\n    \"titular\": \"Maria S. Souza\",\n    \"cpf\": \"12345678901\"\n  },\n  \"numero_conta\": \"1234567\",\n  \"saldo\": \"100.00\",\n  \"tipo\": \"poupanca\",\n  \"ativa\": true\n}",
+              "raw": "{\n  \"cliente\": 1,\n  \"numero_conta\": \"0000001\",\n  \"saldo\": \"100.00\",\n  \"tipo\": \"corrente\",\n  \"ativa\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -134,17 +263,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/2/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"ativa\": false\n}",
@@ -157,9 +278,9 @@
           }
         },
         {
-          "name": "Reativar conta - PATCH (200)",
+          "name": "Cliente inexistente (400)",
           "request": {
-            "method": "PATCH",
+            "method": "POST",
             "header": [
               {
                 "key": "Content-Type",
@@ -167,20 +288,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"ativa\": true\n}",
+              "raw": "{\n  \"cliente\": 999,\n  \"numero_conta\": \"0000009\",\n  \"tipo\": \"corrente\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -192,151 +305,108 @@
       ]
     },
     {
-      "name": "2. Contas - Filtros e extras",
+      "name": "3. Contas - Filtros e resumo",
       "item": [
         {
-          "name": "Filtrar por tipo",
+          "name": "Filtrar pela relacao ?cliente=1 (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/?tipo=poupanca",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "tipo",
-                  "value": "poupanca"
-                }
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?cliente=1"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Filtrar por ativa",
+          "name": "Filtrar por tipo (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/?ativa=true",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "ativa",
-                  "value": "true"
-                }
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?tipo=poupanca"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Buscar (search)",
+          "name": "Filtrar por ativa (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/?search=maria",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "search",
-                  "value": "maria"
-                }
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?ativa=true"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Ordenar por saldo (decrescente)",
+          "name": "Buscar (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/?ordering=-saldo",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "ordering",
-                  "value": "-saldo"
-                }
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?search=maria"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Ordenar por titular",
+          "name": "Ordenar por nome do cliente (200)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/?ordering=cliente__titular",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "ordering",
-                  "value": "cliente__titular"
-                }
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?ordering=cliente__nome"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Resumo (200)",
+          "name": "Filtro invalido (400)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/resumo/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "resumo",
-                ""
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/?tipo=investimento"
+            },
+            "description": ""
           }
         }
       ]
     },
     {
-      "name": "3. Contas - Operações",
+      "name": "4. Operacoes e transacoes",
       "item": [
         {
           "name": "Depositar (200)",
@@ -349,21 +419,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/depositar/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                "depositar",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/1/depositar/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"valor\": \"50.00\"\n}",
+              "raw": "{\n  \"valor\": \"50.00\",\n  \"descricao\": \"Salário\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -383,58 +444,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/sacar/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                "sacar",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/1/sacar/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"valor\": \"30.00\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
-          }
-        }
-      ]
-    },
-    {
-      "name": "4. Contas - Erros",
-      "item": [
-        {
-          "name": "Dados inválidos (400)",
-          "request": {
-            "method": "POST",
-            "header": [
-              {
-                "key": "Content-Type",
-                "value": "application/json"
-              }
-            ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"cliente\": {\n    \"titular\": \"X\",\n    \"cpf\": \"123\"\n  },\n  \"numero_conta\": \"1234567\",\n  \"saldo\": \"-5\",\n  \"tipo\": \"corrente\"\n}",
+              "raw": "{\n  \"valor\": \"20.00\",\n  \"descricao\": \"Padaria\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -454,21 +469,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/sacar/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                "sacar",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/1/sacar/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"valor\": \"99999.00\"\n}",
+              "raw": "{\n  \"valor\": \"10000.00\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -478,7 +484,7 @@
           }
         },
         {
-          "name": "Valor zero no depósito (400)",
+          "name": "Valor zero no deposito (400)",
           "request": {
             "method": "POST",
             "header": [
@@ -488,18 +494,9 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/depositar/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                "depositar",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/1/depositar/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"valor\": \"0\"\n}",
@@ -512,74 +509,142 @@
           }
         },
         {
-          "name": "Filtro inválido (400)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?tipo=investimento",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                ""
-              ],
-              "query": [
-                {
-                  "key": "tipo",
-                  "value": "investimento"
-                }
-              ]
-            }
-          }
-        },
-        {
-          "name": "Conta inexistente (404)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/contas/9999/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "9999",
-                ""
-              ]
-            }
-          }
-        },
-        {
-          "name": "Verbo não permitido (405)",
+          "name": "Deposito em conta inativa (400)",
           "request": {
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/resumo/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "resumo",
-                ""
-              ]
+              "raw": "{{base_url}}/api/contas/2/depositar/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"valor\": \"10.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
             }
+          }
+        },
+        {
+          "name": "Registrar saque em /transacoes/ (201)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transacoes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conta\": 1,\n  \"tipo\": \"saque\",\n  \"valor\": \"30.00\",\n  \"descricao\": \"Mercado\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Extrato da conta ?conta=1 (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transacoes/?conta=1"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detalhar transacao (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transacoes/1/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Apagar transacao (405)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/transacoes/1/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Resumo (200)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/resumo/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Resumo com POST (405)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/resumo/"
+            },
+            "description": ""
           }
         }
       ]
     },
     {
-      "name": "5. Clientes",
+      "name": "5. Cartoes",
       "item": [
         {
-          "name": "Criar cliente (201)",
+          "name": "Criar cartao (201)",
           "request": {
             "method": "POST",
             "header": [
@@ -589,19 +654,12 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/clientes/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                ""
-              ]
+              "raw": "{{base_url}}/api/cartoes/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"titular\": \"João Lima\",\n  \"cpf\": \"98765432100\"\n}",
+              "raw": "{\n  \"conta\": 1,\n  \"numero\": \"4000000000000001\",\n  \"validade\": \"2030-12-31\",\n  \"tipo\": \"credito\",\n  \"limite\": \"2000.00\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -611,46 +669,9 @@
           }
         },
         {
-          "name": "Listar clientes (200)",
+          "name": "Listar cartoes da conta (200)",
           "request": {
             "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                ""
-              ]
-            }
-          }
-        },
-        {
-          "name": "Detalhar cliente (200)",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/{{cliente_id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                "{{cliente_id}}",
-                ""
-              ]
-            }
-          }
-        },
-        {
-          "name": "Substituir cliente - PUT (200)",
-          "request": {
-            "method": "PUT",
             "header": [
               {
                 "key": "Content-Type",
@@ -658,30 +679,13 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/clientes/{{cliente_id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                "{{cliente_id}}",
-                ""
-              ]
+              "raw": "{{base_url}}/api/cartoes/?conta=1"
             },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"titular\": \"João P. Lima\",\n  \"cpf\": \"98765432100\"\n}",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            }
+            "description": ""
           }
         },
         {
-          "name": "Alterar cliente - PATCH (200)",
+          "name": "Bloquear cartao - PATCH (200)",
           "request": {
             "method": "PATCH",
             "header": [
@@ -691,20 +695,62 @@
               }
             ],
             "url": {
-              "raw": "{{base_url}}/api/clientes/{{cliente_id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                "{{cliente_id}}",
-                ""
-              ]
+              "raw": "{{base_url}}/api/cartoes/1/"
             },
+            "description": "",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"titular\": \"João Pedro Lima\"\n}",
+              "raw": "{\n  \"bloqueado\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Numero de cartao invalido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cartoes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conta\": 1,\n  \"numero\": \"1234\",\n  \"validade\": \"2030-12-31\",\n  \"tipo\": \"debito\",\n  \"limite\": \"0\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Conta inexistente no cartao (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cartoes/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"conta\": 999,\n  \"numero\": \"4000000000000009\",\n  \"validade\": \"2030-12-31\",\n  \"tipo\": \"debito\",\n  \"limite\": \"0\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -716,47 +762,111 @@
       ]
     },
     {
-      "name": "6. Remoções (rodar por último)",
+      "name": "6. Integridade e remocoes (rodar por ultimo)",
       "item": [
         {
-          "name": "Remover conta (204)",
+          "name": "Apagar cliente com conta (409)",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/contas/{{id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "contas",
-                "{{id}}",
-                ""
-              ]
-            }
+              "raw": "{{base_url}}/api/clientes/1/"
+            },
+            "description": ""
           }
         },
         {
-          "name": "Remover cliente (204)",
+          "name": "Apagar conta com transacoes e cartao (409)",
           "request": {
             "method": "DELETE",
-            "header": [],
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "{{base_url}}/api/clientes/{{cliente_id}}/",
-              "host": [
-                "{{base_url}}"
-              ],
-              "path": [
-                "api",
-                "clientes",
-                "{{cliente_id}}",
-                ""
-              ]
-            }
+              "raw": "{{base_url}}/api/contas/1/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Conta inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/9999/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Apagar cartao (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/cartoes/1/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Apagar conta sem movimentacao (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/2/"
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Apagar cliente sem contas (204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/2/"
+            },
+            "description": ""
           }
         }
       ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
     }
   ]
 }
