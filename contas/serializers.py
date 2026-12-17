@@ -1,56 +1,59 @@
 from decimal import Decimal
 
+from django.utils import timezone
 from rest_framework import serializers
+from rest_framework.validators import UniqueValidator
 
-from .models import Cliente, Conta
+from .models import Cartao, Cliente, Conta, Transacao
 
-class ClienteSerializers(serializers.ModelSerializer):
+# Mensagens usadas quando o id enviado numa chave estrangeira é inválido (400)
+ERROS_CONTA = {
+    "does_not_exist": "Conta com id {pk_value} não existe.",
+    "incorrect_type": "Informe o id da conta (número inteiro).",
+}
+
+
+class ClienteSerializer(serializers.ModelSerializer):
     class Meta:
         model = Cliente
-        fields = ["id", "titular", "cpf"]
+        fields = ["id", "nome", "cpf", "data_nascimento", "email", "telefone"]
         read_only_fields = ["id"]
+        # Troca a mensagem padrão do "unique" por mensagens em português
+        extra_kwargs = {
+            "cpf": {"validators": [UniqueValidator(
+                queryset=Cliente.objects.all(), message="Já existe um cliente com este CPF.")]},
+            "email": {"validators": [UniqueValidator(
+                queryset=Cliente.objects.all(), message="Já existe um cliente com este e-mail.")]},
+        }
 
     def validate_cpf(self, value):
         if not value.isdigit() or len(value) != 11:
             raise serializers.ValidationError("O CPF deve conter exatamente 11 dígitos numéricos.")
         return value
 
-class ContaSerializers(serializers.ModelSerializer):
-    cliente = ClienteSerializers()
+    def validate_data_nascimento(self, value):
+        if value > timezone.localdate():
+            raise serializers.ValidationError("A data de nascimento não pode estar no futuro.")
+        return value
+
+
+class ContaSerializer(serializers.ModelSerializer):
+    # Envia só o id do cliente; na resposta também mostra o nome (somente leitura)
+    cliente_nome = serializers.CharField(source="cliente.nome", read_only=True)
+
     class Meta:
         model = Conta
-        fields = ["id", "cliente", "numero_conta", "saldo", "tipo", "ativa", "criada_em"]
+        fields = ["id", "cliente", "cliente_nome", "numero_conta", "saldo", "tipo", "ativa", "criada_em"]
         read_only_fields = ["id", "criada_em"]
-        # Tira o validador automático de "unique" do model para usar a nossa mensagem
-        extra_kwargs = {"numero_conta": {"validators": []}}
-
-    def create(self, validated_data):
-        dados_cliente = validated_data.pop("cliente")
-        cliente = Cliente.objects.create(**dados_cliente)
-        return Conta.objects.create(cliente=cliente, **validated_data)
-
-    def update(self, instance, validated_data):
-        dados_cliente = validated_data.pop("cliente", None)
-
-        # Atualiza os dados do cliente ligado a esta conta
-        if dados_cliente:
-            cliente = instance.cliente
-
-            cliente.titular=dados_cliente.get("titular", cliente.titular)
-            cliente.cpf=dados_cliente.get("cpf", cliente.cpf)
-
-            cliente.save()
-
-        # Atualiza os campos da própria conta
-        contas = instance
-
-        contas.numero_conta=validated_data.get("numero_conta", contas.numero_conta)
-        contas.saldo=validated_data.get("saldo", contas.saldo)
-        contas.tipo=validated_data.get("tipo", contas.tipo)
-        contas.ativa=validated_data.get("ativa", contas.ativa)
-
-        instance.save()
-        return instance
+        extra_kwargs = {
+            # Tira o validador automático de "unique" para usar a nossa mensagem
+            "numero_conta": {"validators": []},
+            # Cliente inexistente -> 400 com mensagem clara
+            "cliente": {"error_messages": {
+                "does_not_exist": "Cliente com id {pk_value} não existe.",
+                "incorrect_type": "Informe o id do cliente (número inteiro).",
+            }},
+        }
 
     def validate_saldo(self, value):
         if value < 0:
@@ -68,11 +71,58 @@ class ContaSerializers(serializers.ModelSerializer):
 
 
 class OperacaoSerializer(serializers.Serializer):
-    """Valida o corpo de depositar e sacar: {"valor": 50.00}"""
+    """Valida o corpo de depositar e sacar: {"valor": 50.00, "descricao": "..."}"""
 
-    valor = serializers.DecimalField(max_digits=10, decimal_places=2)
+    valor = serializers.DecimalField(max_digits=12, decimal_places=2)
+    descricao = serializers.CharField(max_length=150, required=False, allow_blank=True, default="")
 
     def validate_valor(self, value):
         if value <= Decimal("0"):
             raise serializers.ValidationError("O valor deve ser maior que 0.")
+        return value
+
+
+class TransacaoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Transacao
+        fields = ["id", "conta", "tipo", "valor", "data_hora", "saldo_apos", "descricao"]
+        # saldo_apos é calculado pelo sistema, nunca enviado
+        read_only_fields = ["id", "data_hora", "saldo_apos"]
+        extra_kwargs = {"conta": {"error_messages": ERROS_CONTA}}
+
+    def validate_valor(self, value):
+        if value <= Decimal("0"):
+            raise serializers.ValidationError("O valor deve ser maior que 0.")
+        return value
+
+    def validate_tipo(self, value):
+        if value == "transferencia":
+            raise serializers.ValidationError("Por esta rota só é possível registrar deposito ou saque.")
+        return value
+
+
+class CartaoSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Cartao
+        fields = ["id", "conta", "numero", "validade", "tipo", "limite", "bloqueado"]
+        read_only_fields = ["id"]
+        extra_kwargs = {
+            "conta": {"error_messages": ERROS_CONTA},
+            "numero": {"validators": [UniqueValidator(
+                queryset=Cartao.objects.all(), message="Já existe um cartão com este número.")]},
+        }
+
+    def validate_numero(self, value):
+        if not value.isdigit() or len(value) != 16:
+            raise serializers.ValidationError("O número do cartão deve ter exatamente 16 dígitos.")
+        return value
+
+    def validate_validade(self, value):
+        if value < timezone.localdate():
+            raise serializers.ValidationError("A validade não pode estar no passado.")
+        return value
+
+    def validate_limite(self, value):
+        if value < 0:
+            raise serializers.ValidationError("O limite não pode ser negativo.")
         return value
