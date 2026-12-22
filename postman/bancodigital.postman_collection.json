@@ -240,10 +240,10 @@
             "url": {
               "raw": "{{base_url}}/api/contas/1/"
             },
-            "description": "",
+            "description": "O saldo não vai no PUT: ele só muda por depositar e sacar.",
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"cliente\": 1,\n  \"numero_conta\": \"0000001\",\n  \"saldo\": \"100.00\",\n  \"tipo\": \"corrente\",\n  \"ativa\": true\n}",
+              "raw": "{\n  \"cliente\": 1,\n  \"numero_conta\": \"0000001\",\n  \"tipo\": \"corrente\",\n  \"ativa\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -269,6 +269,56 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"ativa\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Alterar saldo direto - PATCH (400)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/1/"
+            },
+            "description": "O saldo só é aceito na criação. Depois, só muda por depositar e sacar.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saldo\": \"999999.00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Numero de conta com letras (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/contas/"
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cliente\": 1,\n  \"numero_conta\": \"12A4\",\n  \"tipo\": \"corrente\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
