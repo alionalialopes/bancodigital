@@ -58,9 +58,17 @@ class ContaSerializer(serializers.ModelSerializer):
     def validate_saldo(self, value):
         if value < 0:
             raise serializers.ValidationError("O saldo não pode ser negativo.")
+        # O saldo só é aceito na criação (saldo inicial).
+        # Depois disso, só muda por depósito ou saque, que ficam no extrato.
+        if self.instance is not None and value != self.instance.saldo:
+            raise serializers.ValidationError(
+                "O saldo não pode ser alterado direto. Use depositar ou sacar."
+            )
         return value
 
     def validate_numero_conta(self, value):
+        if not value.isdigit():
+            raise serializers.ValidationError("O número da conta deve ter só dígitos.")
         contas = Conta.objects.filter(numero_conta=value)
         # No PUT/PATCH, self.instance é a própria conta: ela não conta como repetida
         if self.instance is not None:
