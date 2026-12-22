@@ -134,6 +134,11 @@ class ContaViewSet(BaseViewSet):
     def get_queryset(self):
         queryset = super().get_queryset()
 
+        # Os filtros valem só na listagem. No detalhe e nas ações (depositar, sacar)
+        # a busca é só pelo id, mesmo que a URL tenha ?tipo= ou outro filtro.
+        if self.action != "list":
+            return queryset
+
         # Filtro pela relação: ?cliente=1
         cliente = ler_id(self.request, "cliente")
         if cliente is not None:
@@ -200,6 +205,11 @@ class TransacaoViewSet(BaseViewSet):
     def get_queryset(self):
         queryset = super().get_queryset()
 
+        # Os filtros valem só na listagem. No detalhe e nas ações (depositar, sacar)
+        # a busca é só pelo id, mesmo que a URL tenha ?tipo= ou outro filtro.
+        if self.action != "list":
+            return queryset
+
         # Extrato de uma conta: ?conta=1
         conta = ler_id(self.request, "conta")
         if conta is not None:
@@ -236,6 +246,11 @@ class CartaoViewSet(BaseViewSet):
 
     def get_queryset(self):
         queryset = super().get_queryset()
+
+        # Os filtros valem só na listagem. No detalhe e nas ações (depositar, sacar)
+        # a busca é só pelo id, mesmo que a URL tenha ?tipo= ou outro filtro.
+        if self.action != "list":
+            return queryset
 
         conta = ler_id(self.request, "conta")
         if conta is not None:
