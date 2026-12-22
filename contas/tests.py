@@ -76,7 +76,9 @@ class ContaCrudTestCase(TestCase):
         self.assertEqual(resposta.data["numero_conta"], "0001")
 
     def test_put_substitui_e_retorna_200(self):
-        resposta = self.client.put(self.url_detalhe, self.dados_validos(numero_conta="0001"), format="json")
+        # O PUT manda o saldo atual: o saldo só muda por depositar e sacar
+        dados = self.dados_validos(numero_conta="0001", saldo="100.00")
+        resposta = self.client.put(self.url_detalhe, dados, format="json")
         self.assertEqual(resposta.status_code, status.HTTP_200_OK)
         self.assertEqual(resposta.data["cliente"], self.outro_cliente.id)
         self.assertEqual(resposta.data["tipo"], "poupanca")
@@ -117,6 +119,18 @@ class ContaCrudTestCase(TestCase):
         resposta = self.client.post(self.url_lista, self.dados_validos(numero_conta="0001"), format="json")
         self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
         self.assertIn("numero_conta", resposta.data)
+
+    def test_numero_conta_com_letras_retorna_400(self):
+        resposta = self.client.post(self.url_lista, self.dados_validos(numero_conta="12A4"), format="json")
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("numero_conta", resposta.data)
+
+    def test_patch_no_saldo_retorna_400(self):
+        resposta = self.client.patch(self.url_detalhe, {"saldo": "999999.00"}, format="json")
+        self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+        self.assertIn("saldo", resposta.data)
+        self.conta.refresh_from_db()
+        self.assertEqual(self.conta.saldo, Decimal("100.00"))
 
     # ---------- Filtros, busca e ordenação ----------
 
@@ -189,6 +203,13 @@ class ContaCrudTestCase(TestCase):
         self.conta.save()
         resposta = self.client.post(f"{self.url_detalhe}depositar/", {"valor": "10.00"}, format="json")
         self.assertEqual(resposta.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_filtro_na_url_nao_atrapalha_a_acao(self):
+        # Os filtros valem só na listagem: ?tipo=poupanca não esconde a conta corrente
+        resposta = self.client.post(
+            f"{self.url_detalhe}depositar/?tipo=poupanca", {"valor": "10.00"}, format="json"
+        )
+        self.assertEqual(resposta.status_code, status.HTTP_200_OK)
 
     def test_sacar_conta_inexistente_retorna_404(self):
         resposta = self.client.post("/api/contas/9999/sacar/", {"valor": "10.00"}, format="json")
