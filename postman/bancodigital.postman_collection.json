@@ -18,9 +18,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/"
-            },
+            "url": "{{base_url}}/api/clientes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -43,9 +41,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/"
-            },
+            "url": "{{base_url}}/api/clientes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -68,9 +64,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/"
-            },
+            "url": "{{base_url}}/api/clientes/",
             "description": ""
           }
         },
@@ -84,9 +78,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/1/"
-            },
+            "url": "{{base_url}}/api/clientes/1/",
             "description": ""
           }
         },
@@ -100,9 +92,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/2/"
-            },
+            "url": "{{base_url}}/api/clientes/2/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -125,9 +115,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/"
-            },
+            "url": "{{base_url}}/api/clientes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -155,9 +143,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/"
-            },
+            "url": "{{base_url}}/api/contas/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -180,9 +166,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/"
-            },
+            "url": "{{base_url}}/api/contas/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -205,9 +189,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/"
-            },
+            "url": "{{base_url}}/api/contas/",
             "description": ""
           }
         },
@@ -221,9 +203,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/"
-            },
+            "url": "{{base_url}}/api/contas/1/",
             "description": ""
           }
         },
@@ -237,9 +217,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/"
-            },
+            "url": "{{base_url}}/api/contas/1/",
             "description": "O saldo não vai no PUT: ele só muda por depositar e sacar.",
             "body": {
               "mode": "raw",
@@ -262,9 +240,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/2/"
-            },
+            "url": "{{base_url}}/api/contas/2/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -287,9 +263,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/"
-            },
+            "url": "{{base_url}}/api/contas/1/",
             "description": "O saldo só é aceito na criação. Depois, só muda por depositar e sacar.",
             "body": {
               "mode": "raw",
@@ -312,9 +286,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/"
-            },
+            "url": "{{base_url}}/api/contas/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -337,9 +309,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/"
-            },
+            "url": "{{base_url}}/api/contas/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -367,9 +337,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?cliente=1"
-            },
+            "url": "{{base_url}}/api/contas/?cliente=1",
             "description": ""
           }
         },
@@ -383,9 +351,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?tipo=poupanca"
-            },
+            "url": "{{base_url}}/api/contas/?tipo=poupanca",
             "description": ""
           }
         },
@@ -399,9 +365,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?ativa=true"
-            },
+            "url": "{{base_url}}/api/contas/?ativa=true",
             "description": ""
           }
         },
@@ -415,9 +379,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?search=maria"
-            },
+            "url": "{{base_url}}/api/contas/?search=maria",
             "description": ""
           }
         },
@@ -431,9 +393,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?ordering=cliente__nome"
-            },
+            "url": "{{base_url}}/api/contas/?ordering=cliente__nome",
             "description": ""
           }
         },
@@ -447,9 +407,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/?tipo=investimento"
-            },
+            "url": "{{base_url}}/api/contas/?tipo=investimento",
             "description": ""
           }
         }
@@ -468,9 +426,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/depositar/"
-            },
+            "url": "{{base_url}}/api/contas/1/depositar/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -493,9 +449,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/sacar/"
-            },
+            "url": "{{base_url}}/api/contas/1/sacar/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -518,9 +472,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/sacar/"
-            },
+            "url": "{{base_url}}/api/contas/1/sacar/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -543,9 +495,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/depositar/"
-            },
+            "url": "{{base_url}}/api/contas/1/depositar/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -568,9 +518,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/2/depositar/"
-            },
+            "url": "{{base_url}}/api/contas/2/depositar/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -593,9 +541,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/transacoes/"
-            },
+            "url": "{{base_url}}/api/transacoes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -618,9 +564,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/transacoes/?conta=1"
-            },
+            "url": "{{base_url}}/api/transacoes/?conta=1",
             "description": ""
           }
         },
@@ -634,9 +578,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/transacoes/1/"
-            },
+            "url": "{{base_url}}/api/transacoes/1/",
             "description": ""
           }
         },
@@ -650,9 +592,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/transacoes/1/"
-            },
+            "url": "{{base_url}}/api/transacoes/1/",
             "description": ""
           }
         },
@@ -666,9 +606,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/resumo/"
-            },
+            "url": "{{base_url}}/api/contas/resumo/",
             "description": ""
           }
         },
@@ -682,9 +620,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/resumo/"
-            },
+            "url": "{{base_url}}/api/contas/resumo/",
             "description": ""
           }
         }
@@ -703,9 +639,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/"
-            },
+            "url": "{{base_url}}/api/cartoes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -728,9 +662,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/?conta=1"
-            },
+            "url": "{{base_url}}/api/cartoes/?conta=1",
             "description": ""
           }
         },
@@ -744,9 +676,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/1/"
-            },
+            "url": "{{base_url}}/api/cartoes/1/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -769,9 +699,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/"
-            },
+            "url": "{{base_url}}/api/cartoes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -794,9 +722,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/"
-            },
+            "url": "{{base_url}}/api/cartoes/",
             "description": "",
             "body": {
               "mode": "raw",
@@ -824,9 +750,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/1/"
-            },
+            "url": "{{base_url}}/api/clientes/1/",
             "description": ""
           }
         },
@@ -840,9 +764,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/1/"
-            },
+            "url": "{{base_url}}/api/contas/1/",
             "description": ""
           }
         },
@@ -856,9 +778,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/9999/"
-            },
+            "url": "{{base_url}}/api/contas/9999/",
             "description": ""
           }
         },
@@ -872,9 +792,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/cartoes/1/"
-            },
+            "url": "{{base_url}}/api/cartoes/1/",
             "description": ""
           }
         },
@@ -888,9 +806,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/contas/2/"
-            },
+            "url": "{{base_url}}/api/contas/2/",
             "description": ""
           }
         },
@@ -904,9 +820,7 @@
                 "value": "application/json"
               }
             ],
-            "url": {
-              "raw": "{{base_url}}/api/clientes/2/"
-            },
+            "url": "{{base_url}}/api/clientes/2/",
             "description": ""
           }
         }
